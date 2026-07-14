@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fedir Vernyhorov — Software Engineer</title>
+<meta name="description" content="Software developer with experience across game development, web development, and computer vision. Based in Nitra, Slovakia.">
+<meta property="og:title" content="Fedir Vernyhorov — Software Engineer">
+<meta property="og:description" content="Software developer with experience across game development, web development, and computer vision.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2312161c'/%3E%3Ctext x='50' y='68' font-size='55' font-family='Arial,sans-serif' font-weight='700' fill='%234fd1c5' text-anchor='middle'%3EFV%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12161c; --surface:#1b222b; --surface-2:#222b36; --border:#2b3540;
+    --text:#eef1f4; --muted:#8891a0; --cyan:#4fd1c5; --amber:#e8a33d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--text); font-family:'Inter',sans-serif; line-height:1.6;}
+  h1,h2,h3{font-family:'Chakra Petch',sans-serif;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+  section{padding:88px 0;}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--cyan); color:#0c1013; padding:10px 16px; z-index:999; font-family:'JetBrains Mono',monospace; font-size:13px;}
+  .skip-link:focus{left:12px; top:12px;}
+  .eyebrow{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase; color:var(--cyan); margin-bottom:14px; display:flex; align-items:center; gap:10px;}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--cyan); display:inline-block;}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:50; background:rgba(18,22,28,0.9); backdrop-filter:blur(8px); border-bottom:1px solid var(--border);}
+  nav .wrap{display:flex; justify-content:space-between; align-items:center; padding:16px 28px;}
+  .brand{font-family:'Chakra Petch',sans-serif; font-weight:700; font-size:16px; text-decoration:none; color:var(--text); cursor:pointer;}
+  .brand span{color:var(--cyan);}
+  .navlinks{display:flex; gap:28px; font-size:13px; font-family:'JetBrains Mono',monospace;}
+  .navlinks a, .navlinks span.navlink{color:var(--muted); text-decoration:none; transition:color .2s; cursor:pointer;}
+  .navlinks a:hover, .navlinks span.navlink:hover{color:var(--cyan);}
+  .navlinks a.router-link-active{color:var(--cyan);}
+  .nav-toggle{display:none; background:none; border:1px solid var(--border); border-radius:6px; color:var(--text); width:38px; height:38px; cursor:pointer; font-size:18px;}
+  .mobile-panel{display:none; flex-direction:column; gap:2px; border-top:1px solid var(--border); background:var(--surface);}
+  .mobile-panel a, .mobile-panel span{color:var(--muted); text-decoration:none; padding:14px 28px; font-family:'JetBrains Mono',monospace; font-size:13px; border-bottom:1px solid var(--border); cursor:pointer; display:block;}
+  .mobile-panel.open{display:flex;}
+
+  /* hero */
+  .hero{position:relative; padding:110px 0 80px; overflow:hidden;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size:42px 42px; background-position:center -1px;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 20%, black 30%, transparent 85%);}
+  .hero-inner{-webkit-mask-image:none; mask-image:none; position:relative; z-index:2;}
+  .hero-content{max-width:640px;}
+  .status-tag{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber); background:rgba(232,163,61,0.1); border:1px solid rgba(232,163,61,0.3); padding:6px 12px; border-radius:20px; margin-bottom:22px;}
+  .status-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);}
+  .hero h1{font-size:50px; font-weight:700; line-height:1.1; margin-bottom:16px;}
+  .hero h1 .accent{color:var(--cyan);}
+  .hero p.role{font-size:18px; color:var(--muted); margin-bottom:32px; max-width:520px;}
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{font-family:'JetBrains Mono',monospace; font-size:13px; padding:12px 22px; border-radius:6px; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:transform .15s, border-color .15s; border:1px solid var(--border); cursor:pointer; background:none;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--cyan); color:#0c1013; font-weight:500; border-color:var(--cyan);}
+  .btn-primary:hover{background:#6fe0d4;}
+  .btn-ghost{color:var(--text); border-color:var(--border);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan);}
+  .stat-row{display:flex; gap:0; margin-top:52px; border:1px solid var(--border); border-radius:10px; overflow:hidden; max-width:640px;}
+  .stat{flex:1; padding:18px 20px; border-right:1px solid var(--border);}
+  .stat:last-child{border-right:none;}
+  .stat-num{font-family:'Chakra Petch',sans-serif; font-size:22px; font-weight:700; color:var(--cyan);}
+  .stat-label{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-top:4px;}
+
+  .section-title{font-size:30px; font-weight:600; margin-bottom:8px;}
+  .section-sub{color:var(--muted); margin-bottom:44px; max-width:560px;}
+
+  .about-grid{display:grid; grid-template-columns:1.4fr 1fr; gap:40px; align-items:start;}
+  .about-grid p{color:var(--muted); margin-bottom:16px; font-size:15px;}
+  .about-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px;}
+  .about-card h3{font-size:13px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.06em; font-family:'JetBrains Mono',monospace; margin-bottom:12px; font-weight:500;}
+  .about-list{list-style:none; display:flex; flex-direction:column; gap:10px;}
+  .about-list li{font-size:13.5px; color:var(--muted); display:flex; justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:9px; gap:12px;}
+  .about-list li span:last-child{color:var(--text); font-family:'JetBrains Mono',monospace; font-size:12.5px; text-align:right;}
+  @media (max-width:800px){ .about-grid{grid-template-columns:1fr;} }
+
+  .skill-groups{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:20px;}
+  .skill-card{background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:22px;}
+  .skill-card h3{font-size:14px; color:var(--cyan); margin-bottom:14px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; letter-spacing:0.06em; font-weight:500;}
+  .tag-list{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag{font-family:'JetBrains Mono',monospace; font-size:12px; background:var(--surface-2); border:1px solid var(--border); padding:6px 10px; border-radius:5px; color:var(--text);}
+  .tag.learning{color:var(--amber); border-color:rgba(232,163,61,0.35);}
+
+  .project-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(300px,1fr)); gap:22px;}
+  .project-card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:26px; transition:border-color .2s, transform .2s;}
+  .project-card:hover{border-color:var(--cyan); transform:translateY(-4px);}
+  .project-num{font-family:'Chakra Petch',sans-serif; font-size:13px; color:var(--muted); letter-spacing:0.08em; margin-bottom:10px;}
+  .project-card h3{font-size:19px; margin-bottom:6px;}
+  .project-year{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber); margin-bottom:14px; display:block;}
+  .project-card p{color:var(--muted); font-size:14px; margin-bottom:18px;}
+  .project-tags{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:18px;}
+  .project-tags span{font-family:'JetBrains Mono',monospace; font-size:11px; background:var(--surface-2); padding:4px 8px; border-radius:4px; color:var(--muted);}
+  .project-links a, .project-links span.muted-link{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cyan); text-decoration:none;}
+  .project-links span.muted-link{color:var(--muted); font-style:italic;}
+  .project-links a:hover{text-decoration:underline;}
+
+  .now-card{background:linear-gradient(135deg, var(--surface) 0%, var(--surface-2) 100%); border:1px solid var(--border); border-radius:14px; padding:32px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;}
+  .now-left h3{font-size:20px; margin-bottom:8px;}
+  .now-left p{color:var(--muted); font-size:14px; max-width:440px;}
+  .now-badge{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber); background:rgba(232,163,61,0.1); border:1px solid rgba(232,163,61,0.3); padding:5px 10px; border-radius:20px; display:inline-flex; align-items:center; gap:6px; margin-bottom:12px;}
+  .progress-track{width:220px; height:8px; background:var(--border); border-radius:20px; overflow:hidden;}
+  .progress-fill{width:35%; height:100%; background:var(--amber); border-radius:20px;}
+  .progress-label{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:8px;}
+
+  .timeline{border-left:2px solid var(--border); padding-left:28px; display:flex; flex-direction:column; gap:36px;}
+  .tl-item{position:relative;}
+  .tl-item::before{content:""; position:absolute; left:-33px; top:4px; width:10px; height:10px; border-radius:50%; background:var(--cyan); border:3px solid var(--bg);}
+  .tl-role{font-size:17px; font-weight:600;}
+  .tl-meta{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber); margin:4px 0 10px;}
+  .tl-item ul{color:var(--muted); font-size:14px; padding-left:18px;}
+  .tl-item li{margin-bottom:4px;}
+
+  footer{background:var(--surface); border-top:1px solid var(--border); padding:70px 0 40px;}
+  .contact-grid{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:30px;}
+  footer h2{font-size:28px; margin-bottom:10px;}
+  footer p{color:var(--muted); max-width:420px; margin-bottom:24px;}
+  .contact-links{display:flex; flex-direction:column; gap:10px; font-family:'JetBrains Mono',monospace; font-size:13px;}
+  .contact-links a{color:var(--text); text-decoration:none;}
+  .contact-links a:hover{color:var(--cyan);}
+  .copyright{margin-top:60px; padding-top:24px; border-top:1px solid var(--border); color:var(--muted); font-size:12px; font-family:'JetBrains Mono',monospace; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+
+  .back-to-top{position:fixed; bottom:24px; right:24px; width:44px; height:44px; border-radius:50%; background:var(--cyan); color:#0c1013; border:none; cursor:pointer; font-size:16px; display:flex; align-items:center; justify-content:center; opacity:0; pointer-events:none; transition:opacity .2s; box-shadow:0 4px 14px rgba(0,0,0,0.3);}
+  .back-to-top.visible{opacity:1; pointer-events:auto;}
+
+  /* projects page */
+  .page-header{padding:56px 0 10px;}
+  .page-header h1{font-size:36px; margin-bottom:10px;}
+  .page-header p{color:var(--muted); max-width:600px;}
+  .filter-bar{margin:36px 0 0; display:flex; flex-direction:column; gap:16px;}
+  .search-input{width:100%; padding:12px 16px; border-radius:8px; border:1px solid var(--border); background:var(--surface); color:var(--text); font-family:'Inter',sans-serif; font-size:14px;}
+  .search-input:focus{outline:2px solid var(--cyan); outline-offset:1px;}
+  .search-input::placeholder{color:var(--muted);}
+  .filter-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .filter-row .filter-label{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:0.06em; margin-right:4px;}
+  .chip{font-family:'JetBrains Mono',monospace; font-size:12px; padding:7px 14px; border-radius:20px; border:1px solid var(--border); background:var(--surface); color:var(--muted); cursor:pointer; transition:all .15s;}
+  .chip:hover{color:var(--text); border-color:var(--cyan);}
+  .chip.active{background:var(--cyan); color:#0c1013; border-color:var(--cyan); font-weight:500;}
+  .chip.tech.active{background:var(--amber); border-color:var(--amber);}
+  .result-count{margin:24px 0 16px; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);}
+  .project-list{display:flex; flex-direction:column; gap:12px;}
+  .project-item{background:var(--surface); border:1px solid var(--border); border-radius:10px; overflow:hidden; transition:border-color .2s;}
+  .project-item.is-open, .project-item:hover{border-color:var(--cyan);}
+  .row-summary{cursor:pointer; padding:20px 22px; display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:space-between;}
+  .row-main{display:flex; align-items:center; gap:16px; flex-wrap:wrap; flex:1; min-width:0;}
+  .row-title{font-size:16px; font-weight:600;}
+  .row-meta{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--amber); margin-top:3px;}
+  .row-cat{font-family:'JetBrains Mono',monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--cyan); background:rgba(79,209,197,0.1); border:1px solid rgba(79,209,197,0.3); padding:3px 9px; border-radius:20px; white-space:nowrap;}
+  .row-tags{display:flex; gap:6px; flex-wrap:wrap;}
+  .row-tags span{font-family:'JetBrains Mono',monospace; font-size:10.5px; background:var(--surface-2); padding:3px 8px; border-radius:4px; color:var(--muted);}
+  .chevron{font-family:'JetBrains Mono',monospace; color:var(--muted); font-size:13px; width:26px; height:26px; border-radius:50%; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; transition:transform .2s; flex-shrink:0;}
+  .project-item.is-open .chevron{transform:rotate(180deg); color:var(--cyan); border-color:var(--cyan);}
+  .row-detail{padding:0 22px 24px; border-top:1px solid var(--border);}
+  .row-detail-inner{padding-top:18px;}
+  .row-detail p{color:var(--muted); font-size:14px; margin-bottom:16px; max-width:640px;}
+  .detail-block{margin-bottom:16px;}
+  .detail-block h4{font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--cyan); text-transform:uppercase; letter-spacing:0.06em; margin-bottom:8px;}
+  .detail-tags{display:flex; flex-wrap:wrap; gap:6px;}
+  .detail-tags span{font-family:'JetBrains Mono',monospace; font-size:11.5px; background:var(--surface-2); border:1px solid var(--border); padding:5px 10px; border-radius:5px; color:var(--text);}
+  .detail-links a{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--cyan); text-decoration:none;}
+  .detail-links a:hover{text-decoration:underline;}
+  .detail-links span.muted-link{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--muted); font-style:italic;}
+  .no-results{text-align:center; padding:60px 20px; color:var(--muted); font-family:'JetBrains Mono',monospace; font-size:13px;}
+
+  @media (max-width:640px){
+    .hero h1{font-size:34px;} section{padding:60px 0;}
+    .stat-row{flex-direction:column;} .stat{border-right:none; border-bottom:1px solid var(--border);} .stat:last-child{border-bottom:none;}
+    .contact-grid{flex-direction:column; align-items:flex-start;}
+    .navlinks{display:none;} .nav-toggle{display:flex; align-items:center; justify-content:center;}
+    .now-card{flex-direction:column; align-items:flex-start;}
+    .page-header h1{font-size:26px;}
+  }
+  .reveal{opacity:0; transform:translateY(16px); transition:opacity .5s ease, transform .5s ease;}
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){ .reveal{opacity:1; transform:none; transition:none;} html{scroll-behavior:auto;} }
+  a:focus-visible, button:focus-visible, summary:focus-visible{outline:2px solid var(--cyan); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+<script src="https://unpkg.com/vue-router@4/dist/vue-router.global.prod.js"></script>
+<script>
+const { createApp, ref, reactive, computed, onMounted, onUnmounted, nextTick, h } = Vue;
+const { createRouter, createWebHashHistory, RouterLink, RouterView, useRoute } = VueRouter;
+
+/* ---------------- Shared data ---------------- */
+const PROJECTS = [
+  { id:1, category:'webdev', tech:['laravel','php','sql','rest-api'], title:'Backend for Business Incubator Platform',
+    meta:'Mar–Jun 2026 · UKF', tags:['Laravel','PHP','SQL'],
+    desc:'A backend system for a business incubator platform: REST API design, authentication, user roles and permissions, teams, applications, invitations, notifications, and admin-side management features. Focused on clean data modeling and structured API endpoints.',
+    stack:['Laravel','PHP','SQL','REST API'], link:null },
+  { id:2, category:'gamedev', tech:['unity','c#','urp','ai'], title:'Escape Room Game',
+    meta:'Jan–Apr 2026 · Centurion Developments', tags:['Unity','C#','URP'],
+    desc:'Built from scratch in Unity during practical work at Centurion Developments. Covered gameplay mechanics, interactive systems, AI behavior, game logic, player interaction, UI, animations, and audio integration, with URP shaders and visual effects for improved visual quality.',
+    stack:['Unity','C#','URP Shaders','AI Behavior','UI/Animation'], link:{label:'View on GitHub →', url:'https://github.com/llTeodorosu17ll'} },
+  { id:3, category:'webdev', tech:['vue','pinia','tailwind','vite'], title:'Kino Stranka',
+    meta:'Nov–Dec 2025 · UKF', tags:['Vue 3','Pinia','Tailwind'],
+    desc:'A multi-page cinema website front end with Home, Movies, Movie Details, Reviews, Schedule, Profile, and About pages. Worked on application structure, page layout, navigation, and front-end implementation, with a focus on clean UI organization and reusable components.',
+    stack:['Vue 3','Vite','Vue Router','Pinia','Swiper','Tailwind CSS'], link:null },
+  { id:4, category:'gamedev', tech:['unity','c#','teamwork'], title:'Scaletronik',
+    meta:'Feb 2025 · Game Jam, UKF', tags:['Unity','Game Jam'],
+    desc:'Built during a one-day game jam as part of a small creative team. Worked on gameplay programming, 2D/3D visuals, and overall game design, delivering a complete Unity-based prototype under time pressure.',
+    stack:['Unity','C#','Teamwork'], link:{label:'Play on itch.io →', url:'https://llteodorosu17ll.itch.io/'} },
+  { id:5, category:'gamedev', tech:['unity','c#','animation'], title:'Procedural Animation Study',
+    meta:'Jan–Feb 2024', tags:['Unity','C#'],
+    desc:'A focused technical study into procedural animation fundamentals — implementing procedurally animated spider legs in Unity/C#, driven by IK-style logic rather than pre-baked animation clips.',
+    stack:['Unity','C#','Procedural Animation'], link:null },
+  { id:6, category:'gamedev', tech:['unity','c#','ui'], title:'Apple Garden Simulator',
+    meta:'Unity · C#', tags:['Unity','C#'],
+    desc:'A Unity simulation game featuring dynamic object generation, a custom visual design, and a full user interface. Also involved developing character animations to bring the simulation to life.',
+    stack:['Unity','C#','UI Design','Adobe Photoshop'], link:null },
+  { id:7, category:'gamedev', tech:['unity','c#','3d'], title:'Astro Runner 3D',
+    meta:'Unity · C#', tags:['Unity','3D'],
+    desc:'A 3D runner built with pre-made 3D assets, featuring random obstacle generation for replayability. Developed custom user interface elements, character animations, and a high-score saving system.',
+    stack:['Unity','C#','3D'], link:{label:'Play on itch.io →', url:'https://llteodorosu17ll.itch.io/'} },
+  { id:8, category:'proto', tech:['python','pygame'], title:'Flappy Bird Clone',
+    meta:'Python · Pygame', tags:['Python','Pygame'],
+    desc:'Built entirely from scratch, including random obstacle generation, mouse-based controls, and custom visuals to enhance the player experience.',
+    stack:['Python','Pygame'], link:null },
+  { id:9, category:'proto', tech:['python','pygame'], title:'Google Dino Runner Clone',
+    meta:'Python · Pygame', tags:['Python','Pygame'],
+    desc:'Recreated the "Dino Runner" concept using existing image assets, with obstacles, keyboard controls, and an added dynamic day-night cycle for visual variety.',
+    stack:['Python','Pygame'], link:null },
+  { id:10, category:'gamedev', tech:['unity','mobile','ai'], title:'Kitsune no Bōken',
+    meta:'Unity · Mobile', tags:['Unity','Mobile'],
+    desc:'A 2D mobile platformer optimized for touch devices. Configured touch-based controls and a mobile-friendly user interface, implemented data-saving mechanisms, improved enemy AI, and integrated Unity Ads.',
+    stack:['Unity','Mobile','2D','Enemy AI'], link:null },
+];
+
+const TECH_LABELS = { unity:'Unity','c#':'C#', urp:'URP', ai:'AI', python:'Python', pygame:'Pygame',
+  laravel:'Laravel', php:'PHP', sql:'SQL', 'rest-api':'REST API', vue:'Vue', pinia:'Pinia',
+  tailwind:'Tailwind', vite:'Vite', teamwork:'Teamwork', animation:'Animation', ui:'UI', '3d':'3D', mobile:'Mobile' };
+
+const FEATURED_IDS = [2,1,3];
+
+/* ---------------- Shared UI bits ---------------- */
+function useReveal(){
+  onMounted(()=>{
+    nextTick(()=>{
+      const els = document.querySelectorAll('.reveal');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } });
+      }, {threshold:0.12});
+      els.forEach(el=>io.observe(el));
+    });
+  });
+}
+
+/* ---------------- Home view ---------------- */
+const Home = {
+  setup(){
+    useReveal();
+    const showTop = ref(false);
+    function onScroll(){ showTop.value = window.scrollY > 500; }
+    onMounted(()=>window.addEventListener('scroll', onScroll));
+    onUnmounted(()=>window.removeEventListener('scroll', onScroll));
+    function toTop(){ window.scrollTo({top:0, behavior:'smooth'}); }
+    const featured = PROJECTS.filter(p=>FEATURED_IDS.includes(p.id));
+    return { showTop, toTop, featured };
+  },
+  template: `
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-content">
+        <div class="status-tag"><span class="status-dot"></span>OPEN TO WORK — SOFTWARE / GAME DEVELOPMENT</div>
+        <h1>Fedir Vernyhorov<br>builds <span class="accent">systems that work</span> — in games and beyond.</h1>
+        <p class="role">Software developer with hands-on experience across game development (Unity, C#), web development (Laravel, Vue), and growing expertise in computer vision (Python, OpenCV). Based in Nitra, Slovakia.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="Fedir_Vernyhorov_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn btn-ghost" href="https://github.com/llTeodorosu17ll" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-ghost" href="https://llteodorosu17ll.itch.io/" target="_blank" rel="noopener">Play on itch.io</a>
+          <a class="btn btn-ghost" href="mailto:fedir.vernihorov.sup@gmail.com">Get in touch</a>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><div class="stat-num">10</div><div class="stat-label">Projects Shipped</div></div>
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Domains: Game / Web / CV</div></div>
+          <div class="stat"><div class="stat-num">2027</div><div class="stat-label">Graduating UKF</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="eyebrow">Who I am</div>
+      <h2 class="section-title reveal">About</h2>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>I work across three areas: game development in Unity — from full interactive prototypes to production-style features like AI behavior, UI flows, and shader-driven visual effects — web development with Laravel/PHP and Vue 3, and computer vision, which I'm actively building toward with Python and OpenCV.</p>
+          <p>Most recently I built an escape room game from scratch during practical work at Centurion Developments, and a REST API backend for a business incubator platform at university — two very different systems, built with the same care for structure and iteration.</p>
+          <p>I'm currently in my third year of Applied Informatics at UKF Nitra, with two full years completed. My near-term goal is a role where I can apply that range — technical breadth across game systems, software engineering, and vision/image-processing fundamentals.</p>
+        </div>
+        <div class="about-card">
+          <h3>Quick Facts</h3>
+          <ul class="about-list">
+            <li><span>Location</span><span>Nitra, Slovakia</span></li>
+            <li><span>Role</span><span>Software Engineer</span></li>
+            <li><span>Focus</span><span>Systems &amp; Vision</span></li>
+            <li><span>Education</span><span>Applied Informatics, UKF</span></li>
+            <li><span>Languages</span><span>UA (Native), SK (B2), EN (B1)</span></li>
+            <li><span>Now learning</span><span>OpenCV, C++</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="eyebrow">Toolkit</div>
+      <h2 class="section-title reveal">Skills &amp; tools</h2>
+      <p class="section-sub reveal">Core game development stack, plus a growing set of software and vision-engineering fundamentals.</p>
+      <div class="skill-groups">
+        <div class="skill-card reveal"><h3>Game Development</h3>
+          <div class="tag-list"><span class="tag">Unity (2D/3D)</span><span class="tag">C#</span><span class="tag">Gameplay Prototyping</span><span class="tag">UI / Animator</span><span class="tag">VFX / Particle System</span><span class="tag">Mobile Builds</span></div></div>
+        <div class="skill-card reveal"><h3>Programming</h3>
+          <div class="tag-list"><span class="tag">C# (Advanced)</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">C</span></div></div>
+        <div class="skill-card reveal"><h3>Web Development</h3>
+          <div class="tag-list"><span class="tag">Laravel / PHP</span><span class="tag">Vue 3</span><span class="tag">REST API</span></div></div>
+        <div class="skill-card reveal"><h3>Tools</h3>
+          <div class="tag-list"><span class="tag">Git / GitHub</span><span class="tag">Unity Editor</span><span class="tag">Visual Studio / VS Code</span><span class="tag">IntelliJ IDEA</span><span class="tag">Blender</span></div></div>
+        <div class="skill-card reveal"><h3>Also Familiar With</h3>
+          <div class="tag-list"><span class="tag">JavaScript</span><span class="tag">TypeScript</span><span class="tag">React (basics)</span><span class="tag">Node.js</span><span class="tag">PostgreSQL / MySQL</span><span class="tag">Docker (basics)</span><span class="tag">Java / Spring (basics)</span></div></div>
+        <div class="skill-card reveal"><h3>Currently Learning</h3>
+          <div class="tag-list"><span class="tag learning">OpenCV</span><span class="tag learning">C++</span><span class="tag learning">Computer Vision</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="eyebrow">Build log</div>
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="section-sub reveal">10 projects across game development, web development, and prototyping.</p>
+      <div class="project-grid">
+        <div class="project-card reveal" v-for="p in featured" :key="p.id">
+          <div class="project-num">FEATURED</div>
+          <h3>{{ p.title }}</h3>
+          <span class="project-year">{{ p.meta }}</span>
+          <p>{{ p.desc.split('.')[0] }}.</p>
+          <div class="project-tags"><span v-for="t in p.tags" :key="t">{{ t }}</span></div>
+          <div class="project-links">
+            <a v-if="p.link" :href="p.link.url" target="_blank" rel="noopener">{{ p.link.label }}</a>
+            <span v-else class="muted-link">Source on request</span>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:32px; text-align:center;">
+        <router-link class="btn btn-primary" to="/projects">View all 10 projects →</router-link>
+      </div>
+    </div>
+  </section>
+
+  <section id="now">
+    <div class="wrap">
+      <div class="eyebrow">Right now</div>
+      <div class="now-card reveal">
+        <div class="now-left">
+          <div class="now-badge"><span class="status-dot"></span>IN PROGRESS</div>
+          <h3>Motion Detection with OpenCV</h3>
+          <p>Building a Python + OpenCV project that detects motion between camera frames — my first step into computer vision, working toward vision engineering roles alongside game development.</p>
+        </div>
+        <div>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+          <div class="progress-label">Python + OpenCV fundamentals underway</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="eyebrow">Track record</div>
+      <h2 class="section-title reveal">Experience &amp; education</h2>
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-role">Game Development — Practical Experience</div>
+          <div class="tl-meta">Centurion Developments · Jan–Apr 2026</div>
+          <ul>
+            <li>Built an escape room game from scratch in Unity</li>
+            <li>Implemented gameplay mechanics, interactive systems, and AI behavior</li>
+            <li>Used URP shaders and visual effects; created UI, animations, and audio integration</li>
+            <li>Prototyped, tested, and refined gameplay features</li>
+          </ul>
+        </div>
+        <div class="tl-item reveal">
+          <div class="tl-role">Bachelor in Applied Informatics</div>
+          <div class="tl-meta">Constantine the Philosopher University in Nitra (UKF) · 2024–2027</div>
+          <ul>
+            <li>Faculty of Natural Sciences and Informatics</li>
+            <li>2 full years completed, all coursework passed</li>
+            <li>Coursework: programming, software engineering, databases, algorithms, AI, 3D/graphics development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div>
+          <h2>Let's build something.</h2>
+          <p>Available for software and game development work — gameplay systems, web systems, and computer vision — and always glad to talk about where the craft is headed next.</p>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:fedir.vernihorov.sup@gmail.com">fedir.vernihorov.sup@gmail.com</a>
+          <a href="tel:+421952206531">+421 952 206 531 (SK)</a>
+          <a href="tel:+380986399546">+380 98 639 9546 (UA)</a>
+          <a href="https://www.linkedin.com/in/fedir-vernyhorov-951601291/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <a href="https://github.com/llTeodorosu17ll" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://llteodorosu17ll.itch.io/" target="_blank" rel="noopener">itch.io ↗</a>
+        </div>
+      </div>
+      <div class="copyright"><span>Nitra, Slovakia</span><span>© 2026 Fedir Vernyhorov</span></div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" :class="{visible: showTop}" @click="toTop" aria-label="Back to top">↑</button>
+  `
+};
+
+/* ---------------- Projects view ---------------- */
+const Projects = {
+  setup(){
+    useReveal();
+    const activeCat = ref('all');
+    const activeTechs = reactive(new Set());
+    const searchTerm = ref('');
+    const openIds = reactive(new Set());
+
+    const allTechs = computed(()=>{
+      const s = new Set();
+      PROJECTS.forEach(p=>p.tech.forEach(t=>s.add(t)));
+      return Array.from(s);
+    });
+
+    function toggleTech(t){
+      if(activeTechs.has(t)) activeTechs.delete(t); else activeTechs.add(t);
+    }
+    function toggleOpen(id){
+      if(openIds.has(id)) openIds.delete(id); else openIds.add(id);
+    }
+    function setCat(c){ activeCat.value = c; }
+
+    const filtered = computed(()=>{
+      const term = searchTerm.value.toLowerCase().trim();
+      return PROJECTS.filter(p=>{
+        const matchesCat = activeCat.value === 'all' || p.category === activeCat.value;
+        const matchesTech = activeTechs.size === 0 || Array.from(activeTechs).every(t=>p.tech.includes(t));
+        const matchesSearch = term === '' || p.title.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term) || p.tech.some(t=>t.includes(term));
+        return matchesCat && matchesTech && matchesSearch;
+      });
+    });
+
+    const counts = computed(()=>({
+      all: PROJECTS.length,
+      gamedev: PROJECTS.filter(p=>p.category==='gamedev').length,
+      webdev: PROJECTS.filter(p=>p.category==='webdev').length,
+      proto: PROJECTS.filter(p=>p.category==='proto').length,
+    }));
+
+    return { activeCat, activeTechs, searchTerm, openIds, allTechs, toggleTech, toggleOpen, setCat, filtered, counts, TECH_LABELS };
+  },
+  template: `
+  <div class="page-header wrap">
+    <div class="eyebrow">Full archive</div>
+    <h1>All projects</h1>
+    <p>10 projects across game development, web development, and computer vision. Search, filter by category or technology, and open any project for full details.</p>
+  </div>
+
+  <div class="filter-bar wrap">
+    <input type="text" class="search-input" v-model="searchTerm" placeholder='Search projects (e.g. "Unity", "API", "AI")...'>
+    <div class="filter-row">
+      <span class="filter-label">Category</span>
+      <button class="chip" :class="{active: activeCat==='all'}" @click="setCat('all')">All ({{ counts.all }})</button>
+      <button class="chip" :class="{active: activeCat==='gamedev'}" @click="setCat('gamedev')">Game Development ({{ counts.gamedev }})</button>
+      <button class="chip" :class="{active: activeCat==='webdev'}" @click="setCat('webdev')">Web Development ({{ counts.webdev }})</button>
+      <button class="chip" :class="{active: activeCat==='proto'}" @click="setCat('proto')">Prototype &amp; Learning ({{ counts.proto }})</button>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label">Tech</span>
+      <button v-for="t in allTechs" :key="t" class="chip tech" :class="{active: activeTechs.has(t)}" @click="toggleTech(t)">{{ TECH_LABELS[t] || t }}</button>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="result-count">Showing {{ filtered.length }} of 10 projects</div>
+      <div class="project-list">
+        <div class="project-item" :class="{'is-open': openIds.has(p.id)}" v-for="p in filtered" :key="p.id">
+          <div class="row-summary" @click="toggleOpen(p.id)">
+            <div class="row-main">
+              <span class="row-cat">{{ p.category === 'gamedev' ? 'Game Development' : p.category === 'webdev' ? 'Web Development' : 'Prototype & Learning' }}</span>
+              <div>
+                <div class="row-title">{{ p.title }}</div>
+                <div class="row-meta">{{ p.meta }}</div>
+              </div>
+              <div class="row-tags"><span v-for="t in p.tags" :key="t">{{ t }}</span></div>
+            </div>
+            <span class="chevron">▾</span>
+          </div>
+          <div class="row-detail" v-show="openIds.has(p.id)">
+            <div class="row-detail-inner">
+              <p>{{ p.desc }}</p>
+              <div class="detail-block">
+                <h4>Tech Stack</h4>
+                <div class="detail-tags"><span v-for="s in p.stack" :key="s">{{ s }}</span></div>
+              </div>
+              <div class="detail-links">
+                <a v-if="p.link" :href="p.link.url" target="_blank" rel="noopener">{{ p.link.label }}</a>
+                <span v-else class="muted-link">Source available on request</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="no-results" v-if="filtered.length === 0">No projects match your filters. Try clearing search or tech filters.</div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:20px;">
+      <p style="color:var(--muted); font-size:13px;">Want the full picture? <router-link to="/" style="color:var(--cyan);">Back to home →</router-link></p>
+      <div class="contact-links" style="flex-direction:row; gap:20px;">
+        <a href="mailto:fedir.vernihorov.sup@gmail.com">Email</a>
+        <a href="https://github.com/llTeodorosu17ll" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://llteodorosu17ll.itch.io/" target="_blank" rel="noopener">itch.io</a>
+      </div>
+    </div>
+  </footer>
+  `
+};
+
+/* ---------------- Router ---------------- */
+const routes = [
+  { path:'/', component: Home },
+  { path:'/projects', component: Projects },
+];
+const router = createRouter({ history: createWebHashHistory(), routes, scrollBehavior(){ return {top:0}; } });
+
+/* ---------------- Root App (nav shell) ---------------- */
+const App = {
+  setup(){
+    const mobileOpen = ref(false);
+    function toggleMobile(){ mobileOpen.value = !mobileOpen.value; }
+    function closeMobile(){ mobileOpen.value = false; }
+
+    function navSection(id){
+      closeMobile();
+      if(router.currentRoute.value.path !== '/'){
+        router.push('/').then(()=>{
+          nextTick(()=>{
+            setTimeout(()=>{
+              const el = document.getElementById(id);
+              if(el) el.scrollIntoView({behavior:'smooth'});
+            }, 60);
+          });
+        });
+      } else {
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      }
+    }
+    return { mobileOpen, toggleMobile, closeMobile, navSection };
+  },
+  template: `
+  <a href="#main" class="skip-link">Skip to content</a>
+  <nav>
+    <div class="wrap">
+      <router-link to="/" class="brand">FEDIR<span>.</span>V</router-link>
+      <div class="navlinks">
+        <span class="navlink" @click="navSection('about')">About</span>
+        <span class="navlink" @click="navSection('skills')">Skills</span>
+        <router-link to="/projects">Projects</router-link>
+        <span class="navlink" @click="navSection('experience')">Experience</span>
+        <span class="navlink" @click="navSection('contact')">Contact</span>
+      </div>
+      <button class="nav-toggle" @click="toggleMobile" aria-label="Toggle menu" :aria-expanded="mobileOpen">☰</button>
+    </div>
+    <div class="mobile-panel" :class="{open: mobileOpen}">
+      <span @click="navSection('about')">About</span>
+      <span @click="navSection('skills')">Skills</span>
+      <router-link to="/projects" @click="closeMobile">Projects</router-link>
+      <span @click="navSection('experience')">Experience</span>
+      <span @click="navSection('contact')">Contact</span>
+    </div>
+  </nav>
+  <main id="main">
+    <router-view></router-view>
+  </main>
+  `
+};
+
+createApp(App).use(router).mount('#app');
+</script>
+
+</body>
+</html>
